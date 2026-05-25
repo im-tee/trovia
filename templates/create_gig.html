@@ -1,0 +1,31 @@
+{% extends 'dashboard_base.html' %}
+
+{% block title %}
+Create Gig
+{% endblock %}
+
+{% block dashboard_title %}
+Create New Gig
+{% endblock %}
+
+{% block dashboard_content %}
+
+<div class="dashboard-card">
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="primary-btn">
+
+            Publish Gig
+
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

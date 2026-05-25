@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}
+{{ gig.title }} | TROVIA
+{% endblock %}
+
+{% block content %}
+
+<section class="gig-detail-section">
+
+    <div class="gig-detail-card">
+
+        <div class="gig-category">
+            {{ gig.category }}
+        </div>
+
+        <h1>
+            {{ gig.title }}
+        </h1>
+
+        <p class="gig-owner">
+            By {{ gig.owner.username }}
+        </p>
+
+        <div class="gig-price">
+            KES {{ gig.price }}
+        </div>
+
+        <div class="gig-description">
+
+            {{ gig.description }}
+
+        </div>
+        {% if request.user.is_authenticated %}
+
+        <form method ="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type ="submit"
+                    class="primary-btn">
+                Send Proposal
+            </button>
+        </form>
+        {% else %}
+        <p>
+            Login to senda proposal
+        </p>
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

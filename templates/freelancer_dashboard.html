@@ -1,0 +1,104 @@
+{% extends 'dashboard_base.html' %}
+
+{% block title %}
+Freelancer Dashboard
+{% endblock %}
+
+{% block dashboard_title %}
+Freelancer Dashboard
+{% endblock %}
+
+{% block dashboard_content %}
+
+<div class="dashboard-card">
+
+    <h3>
+        Total Gigs
+    </h3>
+
+    <p>
+        {{ total_gigs }} active service listings
+    </p>
+
+</div>
+
+<div class="dashboard-card">
+
+    <h3>
+        Profile Status
+    </h3>
+
+    <p>
+        {% if request.user.is_verified %}
+            Verified Freelancer
+        {% else %}
+            Verification Pending
+        {% endif %}
+    </p>
+
+</div>
+
+<div class="dashboard-card">
+
+    <h3>
+        Account Role
+    </h3>
+
+    <p>
+        {{ request.user.role }}
+    </p>
+
+</div>
+
+<div class="dashboard-card">
+
+    <h3>
+        Your Gigs
+    </h3>
+    <br>
+    {% for gig in gigs %}
+        <div style="margin-bottom:20px;">
+            <strong>
+                {{ gig.title }}
+            </strong>
+            <br>
+            <small>
+                {{ gig.category }}
+            </small>
+            <br>
+            KES {{ gig.price }}
+        </div>
+    {% empty %}
+    <p>
+        No gigs Created yet.
+    </p>
+    {% endfor %}
+
+</div>
+<div class="dashboard-card">
+    <h3>
+        Incoming Proposals
+    </h3>
+    <br>
+    {% for proposal in proposals %}
+        <div class = "proposal-item">
+            <strong>
+                {{ proposal.sender.username }}
+            </strong>
+            <br>
+            <small>
+                For:
+                {{ proposal.gig.title }}
+            </small>
+            <p>
+                {{ proposal.message }}
+            </p>
+        </div>
+    {% empty %}
+        <p>
+            No proposals yet
+        </p>
+    {% endfor %}
+</div>
+
+{% endblock %}

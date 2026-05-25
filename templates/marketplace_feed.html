@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Marketplace | TROVIA
+{% endblock %}
+
+{% block content %}
+
+<section class="marketplace-section">
+
+    <div class="marketplace-header">
+
+        <h1>
+            Explore Technical Services
+        </h1>
+
+        <p>
+            Discover developers, engineers,
+            and technical specialists across TROVIA.
+        </p>
+    </div>
+
+
+    <div class="marketplace-grid">
+
+        {% for gig in gigs %}
+
+            <div class = "gig-card">
+
+                <div class = "gig-category">
+                    {{ gig.category }}
+                </div>
+
+            <h2>
+                <a href = "/marketplace/gig/{{ gig.id }}/"
+                   class = "gig-link">
+                {{ gig.title }}</a>
+            </h2>
+
+            <p>
+                {{ gig.description|truncatewords:20 }}
+            </p>
+
+            <div class="gig-footer">
+
+                <span>
+                    By {{ gig.owner.username }}
+                </span>
+
+                <strong>
+                    KES {{ gig.price }}
+                </strong>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <p>
+            No gigs available yet.
+        </p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

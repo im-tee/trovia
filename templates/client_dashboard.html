@@ -1,0 +1,100 @@
+{% extends 'dashboard_base.html' %}
+
+{% block title %}
+Client Dashboard
+{% endblock %}
+
+{% block dashboard_title %}
+Client Dashboard
+{% endblock %}
+
+{% block dashboard_content %}
+
+<div class="dashboard-card">
+
+    <h3>
+        Sent Proposals
+    </h3>
+
+    <p>
+        {{ total_proposals }} proposal(s) submitted
+    </p>
+
+</div>
+
+<div class="dashboard-card">
+
+    <h3>
+        Marketplace Access
+    </h3>
+
+    <p>
+        Explore technical freelancers and services.
+    </p>
+
+    <br>
+
+    <a href="/marketplace/"
+       class="primary-btn">
+
+        Browse Marketplace
+
+    </a>
+
+</div>
+
+<div class="dashboard-card">
+
+    <h3>
+        Account Status
+    </h3>
+
+    <p>
+        {% if request.user.is_verified %}
+            Verified Client
+        {% else %}
+            Verification Pending
+        {% endif %}
+    </p>
+
+</div>
+
+<div class="dashboard-card">
+
+    <h3>
+        Recent Proposal Activity
+    </h3>
+
+    <br>
+
+    {% for proposal in proposals %}
+
+        <div class="proposal-item">
+
+            <strong>
+                {{ proposal.gig.title }}
+            </strong>
+
+            <br>
+
+            <small>
+                To {{ proposal.gig.owner.username }}
+            </small>
+
+            <p>
+                {{ proposal.message }}
+            </p>
+
+        </div>
+
+    {% empty %}
+
+        <p>
+            No proposals submitted yet.
+        </p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,101 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}Dashboard{% endblock %}
+    </title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+<body>
+
+<div class="dashboard-container">
+
+
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            TROVIA
+        </div>
+
+        <ul class="sidebar-links">
+
+            <li>
+                <a href="#">
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="/marketplace/create-gig">
+                    Create Gig
+                </a>
+            </li>
+
+            <li>
+                <a href="/marketplace/inbox/">
+                    Messages
+                </a>
+            </li>
+
+            <li>
+                <a href="#">
+                    Settings
+                </a>
+            </li>
+
+            <li>
+                <a href="/users/logout/">
+                    Logout
+                </a>
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="dashboard-main">
+
+        <!-- TOPBAR -->
+
+        <div class="topbar">
+
+            <h2>
+                {% block dashboard_title %}
+                Dashboard
+                {% endblock %}
+            </h2>
+
+            <div class="topbar-user">
+
+                {{ request.user.username }}
+
+            </div>
+
+        </div>
+
+        <!-- CONTENT -->
+
+        <div class="dashboard-content">
+
+            {% block dashboard_content %}
+
+            {% endblock %}
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

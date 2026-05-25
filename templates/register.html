@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Register | TROVIA
+{% endblock %}
+
+{% block content %}
+
+<section class="auth-section">
+
+    <div class="auth-container">
+
+        <h1>Create Account</h1>
+
+        <p>
+            Join TROVIA's global engineering ecosystem
+        </p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="primary-btn auth-btn">
+                Create Account
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,77 @@
+{% extends 'dashboard_base.html' %}
+
+{% block title %}
+Inbox
+{% endblock %}
+
+{% block dashboard_title %}
+Messages
+{% endblock %}
+
+{% block dashboard_content %}
+
+<div class="dashboard-card">
+
+    <h3>
+        Received Messages
+    </h3>
+
+    <br>
+
+    {% for message in received_messages %}
+
+        <div class="proposal-item">
+
+            <strong>
+                {{ message.sender.username }}
+            </strong>
+
+            <p>
+                {{ message.content }}
+            </p>
+
+        </div>
+
+    {% empty %}
+
+        <p>
+            No messages received.
+        </p>
+
+    {% endfor %}
+
+</div>
+
+<div class="dashboard-card">
+
+    <h3>
+        Sent Messages
+    </h3>
+
+    <br>
+
+    {% for message in sent_messages %}
+
+        <div class="proposal-item">
+
+            <strong>
+                To {{ message.receiver.username }}
+            </strong>
+
+            <p>
+                {{ message.content }}
+            </p>
+
+        </div>
+
+    {% empty %}
+
+        <p>
+            No sent messages.
+        </p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}
